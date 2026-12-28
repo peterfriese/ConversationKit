@@ -36,6 +36,18 @@ public struct A2UISurfaceInspectorSheet: View {
       .rawA2UIMessages ?? []
   }
 
+  private struct ProtocolMessageStep: Identifiable {
+    let id: String
+    let stepNumber: Int
+    let rawJSON: String
+  }
+
+  private var protocolMessageSteps: [ProtocolMessageStep] {
+    matchingRawMessages.indices.map { idx in
+      ProtocolMessageStep(id: "\(surfaceID)-step-\(idx)", stepNumber: idx + 1, rawJSON: matchingRawMessages[idx])
+    }
+  }
+
   public var body: some View {
     NavigationStack {
       VStack(spacing: 0) {
@@ -70,13 +82,13 @@ public struct A2UISurfaceInspectorSheet: View {
 
         case .protocolMessages:
           List {
-            ForEach(Array(matchingRawMessages.enumerated()), id: \.offset) { index, rawJSON in
+            ForEach(protocolMessageSteps) { step in
               VStack(alignment: .leading, spacing: 6) {
-                Text("Step \(index + 1)")
+                Text("Step \(step.stepNumber)")
                   .font(.caption.weight(.semibold))
                   .foregroundStyle(.secondary)
-                Text(prettyPrintedJSON(rawJSON))
-                  .font(.system(.caption2, design: .monospaced))
+                Text(prettyPrintedJSON(step.rawJSON))
+                  .font(.system(.caption, design: .monospaced))
                   .textSelection(.enabled)
               }
               .padding(.vertical, 4)
@@ -162,12 +174,12 @@ public struct A2UICatalogAndSettingsSheet: View {
               VStack(alignment: .leading, spacing: 4) {
                 HStack {
                   Text(entry.kind.rawValue)
-                    .font(.caption2.weight(.bold))
+                    .font(.caption.weight(.bold))
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(entry.kind == .error ? Color.red.opacity(0.15) : Color.accentColor.opacity(0.15), in: .capsule)
                   Text(entry.surfaceID)
-                    .font(.caption2.monospaced())
+                    .font(.caption.monospaced())
                     .foregroundStyle(.secondary)
                 }
                 Text(entry.summary)
@@ -178,30 +190,34 @@ public struct A2UICatalogAndSettingsSheet: View {
         }
 
         Section("Bundled A2UI v1.0 Basic Catalog (\(filteredExamples.count))") {
-          ForEach(filteredExamples) { example in
-            Button {
-              let chosen = example
-              dismiss()
-              Task { @MainActor in
-                await viewModel.sendBundledExample(chosen)
-              }
-            } label: {
-              VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                  Text(example.title)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.primary)
-                  Spacer()
-                  Text("\(example.rawMessages.count) msgs")
-                    .font(.caption2.monospaced())
-                    .foregroundStyle(.secondary)
+          if filteredExamples.isEmpty {
+            ContentUnavailableView.search(text: searchText)
+          } else {
+            ForEach(filteredExamples) { example in
+              Button {
+                let chosen = example
+                dismiss()
+                Task { @MainActor in
+                  await viewModel.sendBundledExample(chosen)
                 }
-                Text(example.summary)
-                  .font(.caption)
-                  .foregroundStyle(.secondary)
-                  .lineLimit(2)
+              } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                  HStack {
+                    Text(example.title)
+                      .font(.subheadline.weight(.semibold))
+                      .foregroundStyle(.primary)
+                    Spacer()
+                    Text("\(example.rawMessages.count) msgs")
+                      .font(.caption.monospaced())
+                      .foregroundStyle(.secondary)
+                  }
+                  Text(example.summary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                }
+                .padding(.vertical, 2)
               }
-              .padding(.vertical, 2)
             }
           }
         }
@@ -237,24 +253,25 @@ private struct A2UIEventLogListView: View {
         VStack(alignment: .leading, spacing: 6) {
           HStack {
             Text(entry.kind.rawValue)
-              .font(.caption2.weight(.bold))
+              .font(.caption.weight(.bold))
             Text("· \(entry.surfaceID)")
-              .font(.caption2.monospaced())
+              .font(.caption.monospaced())
               .foregroundStyle(.secondary)
             Spacer()
             Text(entry.timestamp, style: .time)
-              .font(.caption2)
+              .font(.caption)
               .foregroundStyle(.tertiary)
           }
           Text(entry.summary)
             .font(.caption.weight(.medium))
           if let payload = entry.payloadJSON {
             Text(payload)
-              .font(.system(.caption2, design: .monospaced))
+              .font(.system(.caption, design: .monospaced))
               .foregroundStyle(.secondary)
               .textSelection(.enabled)
           }
         }
+        .accessibilityElement(children: .combine)
         .padding(.vertical, 4)
       }
     }

@@ -22,8 +22,14 @@ import Firebase
 @main
 struct AIChatDemoApp: App {
   init() {
-    FirebaseApp.configure()
+    if FirebaseApp.app() == nil,
+       let plistPath = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
+       let options = FirebaseOptions(contentsOfFile: plistPath)
+    {
+      FirebaseApp.configure(options: options)
+    }
   }
+
   var body: some Scene {
     WindowGroup {
       TabView {
@@ -34,12 +40,12 @@ struct AIChatDemoApp: App {
 
         FirebaseAILogicChatView()
           .tabItem {
-            Label("Firebase AI", systemImage: "cloud")
+            Label("Cloud", systemImage: "cloud")
           }
-        
+
         FirebaseAILogicChatWithMetadataView()
           .tabItem {
-            Label("Firebase AI (meta)", systemImage: "cloud")
+            Label("Metadata", systemImage: "chart.bar.doc.horizontal")
           }
       }
     }

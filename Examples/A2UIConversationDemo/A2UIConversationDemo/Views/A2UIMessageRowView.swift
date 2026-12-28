@@ -31,10 +31,13 @@ public struct A2UIMessageRowView: View {
       if message.participant == .user, let badge = message.actionBadge {
         HStack(spacing: 4) {
           Image(systemName: "bolt.horizontal.fill")
-            .font(.caption2)
+            .font(.caption)
+            .imageScale(.small)
+            .accessibilityHidden(true)
           Text(badge)
-            .font(.caption2.weight(.semibold))
+            .font(.caption.weight(.semibold))
         }
+        .accessibilityElement(children: .combine)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
@@ -88,7 +91,7 @@ private struct A2UIInlineSurfaceCard: View {
 
         Button(action: onInspect) {
           Label("Inspect JSON", systemImage: "curlybraces")
-            .font(.caption2.weight(.semibold))
+            .font(.caption.weight(.semibold))
         }
         .buttonStyle(.bordered)
         .buttonBorderShape(.capsule)

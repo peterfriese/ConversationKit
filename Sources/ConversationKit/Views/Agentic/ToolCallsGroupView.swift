@@ -36,6 +36,7 @@ public struct ToolCallsGroupView: View {
 
   @Environment(\.onToolCallRetry) private var onToolCallRetry
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   /// Creates a `ToolCallsGroupView`.
   ///
@@ -126,18 +127,20 @@ public struct ToolCallsGroupView: View {
           .foregroundStyle(.primary)
           .monospacedDigit()
           .contentTransition(.numericText())
-          .lineLimit(1)
+          .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
 
         Spacer(minLength: 8)
 
         Image(systemName: "chevron.right")
-          .font(.caption2.weight(.semibold))
+          .font(.caption.weight(.semibold))
+          .imageScale(.small)
           .foregroundStyle(.secondary)
           .rotationEffect(.degrees(isExpanded ? 90 : 0))
           .animation(
             reduceMotion ? nil : .snappy(duration: 0.22),
             value: isExpanded
           )
+          .accessibilityHidden(true)
       }
       .padding(.horizontal, 12)
       .padding(.vertical, 10)
@@ -390,6 +393,7 @@ private struct ToolCallRowView: View {
   let onRetry: (@MainActor () -> Void)?
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   private var hasInspectablePayload: Bool {
     let hasArgs = toolCall.argumentsJSON?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
@@ -416,21 +420,22 @@ private struct ToolCallRowView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      HStack(alignment: .center, spacing: 8) {
+      HStack(alignment: .top, spacing: 8) {
         Button(action: onToggleInspector) {
-          HStack(alignment: .center, spacing: 8) {
+          HStack(alignment: .top, spacing: 8) {
             Image(systemName: toolCall.symbolName)
               .font(.caption.weight(.semibold))
               .foregroundStyle(.secondary)
               .frame(width: 20, height: 20)
               .contentTransition(.symbolEffect(.replace))
+              .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
               HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(toolCall.name)
                   .font(.subheadline.monospaced().weight(.medium))
                   .foregroundStyle(.primary)
-                  .lineLimit(1)
+                  .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
 
                 if let summary = toolCall.argumentsSummary,
                   !summary.isEmpty,
@@ -439,20 +444,20 @@ private struct ToolCallRowView: View {
                   Text(summary)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
                 }
               }
 
               if let resultSummary = toolCall.resultSummary, !resultSummary.isEmpty {
                 Text(resultSummary)
-                  .font(.caption2)
+                  .font(.caption)
                   .foregroundStyle(.secondary)
-                  .lineLimit(1)
+                  .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
               } else if let errorString {
                 Text(errorString)
-                  .font(.caption2)
+                  .font(.caption)
                   .foregroundStyle(.red)
-                  .lineLimit(1)
+                  .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
               }
             }
 
@@ -462,12 +467,15 @@ private struct ToolCallRowView: View {
 
             if hasInspectablePayload {
               Image(systemName: "chevron.right")
-                .font(.caption2.weight(.semibold))
+                .font(.caption.weight(.semibold))
+                .imageScale(.small)
                 .foregroundStyle(.tertiary)
                 .rotationEffect(.degrees(isInspectorExpanded ? 90 : 0))
+                .accessibilityHidden(true)
             }
           }
           .contentShape(Rectangle())
+          .accessibilityElement(children: .combine)
         }
         .buttonStyle(.plain)
 
@@ -512,7 +520,8 @@ private struct ToolCallStatusBadgeView: View {
     case .pending:
       HStack(spacing: 4) {
         Image(systemName: "clock")
-          .font(.caption2)
+          .font(.caption)
+          .imageScale(.small)
           .foregroundStyle(.tertiary)
           .contentTransition(.symbolEffect(.replace))
         Text("Pending")
@@ -527,7 +536,8 @@ private struct ToolCallStatusBadgeView: View {
 
         HStack(spacing: 4) {
           Image(systemName: "rays")
-            .font(.caption2.weight(.semibold))
+            .font(.caption.weight(.semibold))
+            .imageScale(.small)
             .foregroundStyle(.tint)
             .contentTransition(.symbolEffect(.replace))
 
@@ -544,7 +554,8 @@ private struct ToolCallStatusBadgeView: View {
       let formatted = max(0, duration).formatted(.number.precision(.fractionLength(1)))
       HStack(spacing: 4) {
         Image(systemName: "checkmark.circle.fill")
-          .font(.caption2)
+          .font(.caption)
+          .imageScale(.small)
           .foregroundStyle(.green)
           .contentTransition(.symbolEffect(.replace))
 
@@ -559,7 +570,8 @@ private struct ToolCallStatusBadgeView: View {
     case .failed(_, let duration):
       HStack(spacing: 4) {
         Image(systemName: "exclamationmark.triangle.fill")
-          .font(.caption2)
+          .font(.caption)
+          .imageScale(.small)
           .foregroundStyle(.red)
           .contentTransition(.symbolEffect(.replace))
 
@@ -578,7 +590,8 @@ private struct ToolCallStatusBadgeView: View {
     case .cancelled(let duration):
       HStack(spacing: 4) {
         Image(systemName: "stop.circle.fill")
-          .font(.caption2)
+          .font(.caption)
+          .imageScale(.small)
           .foregroundStyle(.secondary)
           .contentTransition(.symbolEffect(.replace))
 
@@ -634,7 +647,7 @@ private struct JSONBlockSectionView: View {
     VStack(alignment: .leading, spacing: 4) {
       HStack {
         Text(title)
-          .font(.caption2.weight(.semibold))
+          .font(.caption.weight(.semibold))
           .foregroundStyle(isError ? .red : .secondary)
 
         Spacer()
@@ -650,12 +663,16 @@ private struct JSONBlockSectionView: View {
         } label: {
           HStack(spacing: 3) {
             Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
-              .font(.caption2.weight(.semibold))
+              .font(.caption.weight(.semibold))
+              .imageScale(.small)
               .contentTransition(.symbolEffect(.replace))
             Text(didCopy ? "Copied" : "Copy")
-              .font(.caption2.weight(.medium))
+              .font(.caption.weight(.medium))
           }
           .foregroundStyle(.secondary)
+          .padding(.horizontal, 6)
+          .padding(.vertical, 4)
+          .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(didCopy ? "Copied \(title)" : "Copy \(title)")

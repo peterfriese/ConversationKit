@@ -26,6 +26,7 @@ public struct AgentApprovalView: View {
   @State private var didCopyPreview: Bool = false
 
   @Environment(\.onApprovalDecision) private var onApprovalDecision
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   /// Creates an `AgentApprovalView` for the given `ApprovalRequest`.
@@ -125,7 +126,7 @@ public struct AgentApprovalView: View {
 
   private var riskBadge: some View {
     Text(riskTitle)
-      .font(.caption2.weight(.semibold))
+      .font(.caption.weight(.semibold))
       .foregroundStyle(riskColor)
       .padding(.horizontal, 8)
       .padding(.vertical, 3)
@@ -189,14 +190,15 @@ public struct AgentApprovalView: View {
   private func scopePill(_ scope: String) -> some View {
     HStack(spacing: 5) {
       Image(systemName: "scope")
-        .font(.caption2.weight(.semibold))
+        .font(.caption.weight(.semibold))
+        .imageScale(.small)
         .foregroundStyle(.secondary)
         .accessibilityHidden(true)
 
       Text(scope)
         .font(.caption.monospaced())
         .foregroundStyle(.secondary)
-        .lineLimit(1)
+        .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
     }
     .padding(.horizontal, 8)
     .padding(.vertical, 4)
@@ -214,7 +216,7 @@ public struct AgentApprovalView: View {
     VStack(alignment: .leading, spacing: 4) {
       HStack {
         Text("Preview")
-          .font(.caption2.weight(.semibold))
+          .font(.caption.weight(.semibold))
           .foregroundStyle(.secondary)
 
         Spacer()
@@ -230,12 +232,16 @@ public struct AgentApprovalView: View {
         } label: {
           HStack(spacing: 3) {
             Image(systemName: didCopyPreview ? "checkmark" : "doc.on.doc")
-              .font(.caption2.weight(.semibold))
+              .font(.caption.weight(.semibold))
+              .imageScale(.small)
               .contentTransition(.symbolEffect(.replace))
             Text(didCopyPreview ? "Copied" : "Copy")
-              .font(.caption2.weight(.medium))
+              .font(.caption.weight(.medium))
           }
           .foregroundStyle(.secondary)
+          .padding(.horizontal, 6)
+          .padding(.vertical, 4)
+          .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(didCopyPreview ? "Copied preview" : "Copy preview")

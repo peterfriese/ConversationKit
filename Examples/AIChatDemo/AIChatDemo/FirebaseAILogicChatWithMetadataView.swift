@@ -209,17 +209,19 @@ struct FirebaseAILogicChatWithMetadataView: View {
       }
       HStack(spacing: 6) {
         Image(systemName: "number")
-          .font(.caption2)
+          .font(.caption)
           .foregroundStyle(.secondary)
-        Text("Total tokens: ")
-          .font(.caption2)
+          .accessibilityHidden(true)
+        Text("Total tokens:")
+          .font(.caption)
           .foregroundStyle(.secondary)
         if let usageMetadata = message.usageMetadata {
           Text("\(usageMetadata.totalTokenCount)")
-            .font(.caption2.monospacedDigit())
+            .font(.caption.monospacedDigit())
             .foregroundStyle(.primary)
         }
       }
+      .accessibilityElement(children: .combine)
       .padding(.horizontal, 12)
       .padding(.vertical, 4)
       .background(
@@ -242,23 +244,24 @@ struct FirebaseAILogicChatWithMetadataView: View {
     if let usageMetadata = message.usageMetadata {
       VStack(alignment: .leading, spacing: 2) {
         Text("Prompt tokens: \(usageMetadata.promptTokenCount)")
-          .font(.caption2)
+          .font(.caption.monospacedDigit())
           .foregroundStyle(.secondary)
         Text("Candidates tokens: \(usageMetadata.candidatesTokenCount)")
-          .font(.caption2)
+          .font(.caption.monospacedDigit())
           .foregroundStyle(.secondary)
         Text("Thoughts tokens: \(usageMetadata.thoughtsTokenCount)")
-          .font(.caption2)
+          .font(.caption.monospacedDigit())
           .foregroundStyle(.secondary)
         Text("Total tokens: \(usageMetadata.totalTokenCount)")
-          .font(.caption2)
+          .font(.caption.monospacedDigit())
           .foregroundStyle(.secondary)
       }
+      .accessibilityElement(children: .combine)
     }
 
     if let finishReason = message.finishReason {
       Text("Finish reason: \(finishReason.rawValue)")
-        .font(.caption2)
+        .font(.caption)
         .foregroundStyle(.secondary)
     }
 
@@ -266,7 +269,7 @@ struct FirebaseAILogicChatWithMetadataView: View {
       let citationCount = citationMetadata.citations.count
       if citationCount > 0 {
         Text("Citations: \(citationCount)")
-          .font(.caption2)
+          .font(.caption)
           .foregroundStyle(.secondary)
       }
     }
@@ -275,7 +278,7 @@ struct FirebaseAILogicChatWithMetadataView: View {
       let groundingChunkCount = groundingMetadata.groundingChunks.count
       if groundingChunkCount > 0 {
         Text("Grounding chunks: \(groundingChunkCount)")
-          .font(.caption2)
+          .font(.caption)
           .foregroundStyle(.secondary)
       }
     }
@@ -284,11 +287,11 @@ struct FirebaseAILogicChatWithMetadataView: View {
       let blockReason = promptFeedback.blockReason
     {
       Text("Prompt Blocked: \(blockReason.rawValue)")
-        .font(.caption2)
+        .font(.caption)
         .foregroundStyle(.red)
       if let blockMsg = promptFeedback.blockReasonMessage {
         Text(blockMsg)
-          .font(.caption2)
+          .font(.caption)
           .foregroundStyle(.red)
       }
     }

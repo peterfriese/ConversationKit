@@ -1037,13 +1037,30 @@ private struct MarkdownBlockContentView: View {
     }
   }
 
+  private struct TableHeaderItem: Identifiable {
+    let id: String
+    let text: String
+  }
+
+  private struct TableRowItem: Identifiable {
+    let id: String
+    let cells: [String]
+  }
+
   @ViewBuilder
   private func tableView(headers: [String], rows: [[String]]) -> some View {
+    let headerItems = headers.indices.map { idx in
+      TableHeaderItem(id: "\(block.id)-h-\(idx)", text: headers[idx])
+    }
+    let rowItems = rows.indices.map { idx in
+      TableRowItem(id: "\(block.id)-r-\(idx)", cells: rows[idx])
+    }
+
     ScrollView(.horizontal, showsIndicators: false) {
       Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 8) {
         GridRow {
-          ForEach(headers.enumerated(), id: \.offset) { _, header in
-            styledInlineText(header)
+          ForEach(headerItems) { header in
+            styledInlineText(header.text)
               .font(.subheadline.weight(.semibold))
               .foregroundStyle(.primary)
           }
@@ -1052,10 +1069,10 @@ private struct MarkdownBlockContentView: View {
         Divider()
           .overlay(Color.platformSeparator.opacity(0.6))
 
-        ForEach(rows.enumerated(), id: \.offset) { _, row in
+        ForEach(rowItems) { row in
           GridRow {
-            ForEach(0..<headers.count, id: \.self) { colIndex in
-              let cellText = colIndex < row.count ? row[colIndex] : ""
+            ForEach(0..<headerItems.count, id: \.self) { colIndex in
+              let cellText = colIndex < row.cells.count ? row.cells[colIndex] : ""
               styledInlineText(cellText)
                 .font(.subheadline)
                 .foregroundStyle(.primary)
@@ -1124,7 +1141,8 @@ private struct CodeBlockCardView: View {
         } label: {
           HStack(spacing: 4) {
             Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
-              .font(.caption2.weight(.semibold))
+              .font(.caption.weight(.semibold))
+              .imageScale(.small)
               .contentTransition(.symbolEffect(.replace))
 
             Text(didCopy ? "Copied" : "Copy")

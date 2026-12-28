@@ -238,12 +238,15 @@ private struct CitationCardView: View {
   let displayIndex: Int
   let onOpenSafeURL: @MainActor (URL) -> Void
 
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
   var body: some View {
     if let safeURL = citation.sanitizedURL {
       Button {
         onOpenSafeURL(safeURL)
       } label: {
         cardContent(isInteractive: true)
+          .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
       }
       .buttonStyle(.plain)
       .accessibilityAddTraits(.isLink)
@@ -279,7 +282,8 @@ private struct CitationCardView: View {
 
           if isInteractive {
             Image(systemName: "arrow.up.right")
-              .font(.caption2.weight(.semibold))
+              .font(.caption.weight(.semibold))
+              .imageScale(.small)
               .foregroundStyle(.tertiary)
               .accessibilityHidden(true)
           }
@@ -287,14 +291,15 @@ private struct CitationCardView: View {
 
         HStack(spacing: 4) {
           Image(systemName: isInteractive ? "globe" : "doc.text")
-            .font(.caption2)
+            .font(.caption)
+            .imageScale(.small)
             .foregroundStyle(.secondary)
             .accessibilityHidden(true)
 
           Text(citation.domain)
             .font(.caption)
             .foregroundStyle(.secondary)
-            .lineLimit(1)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
         }
 
         if let snippet = citation.snippet,

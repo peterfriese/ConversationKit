@@ -149,6 +149,7 @@ private struct CollapsibleHeaderThinkingBody: View {
   let configuration: ThinkingStateStyleConfiguration
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   private var isThinking: Bool {
     if case .thinking = configuration.status {
@@ -194,20 +195,22 @@ private struct CollapsibleHeaderThinkingBody: View {
             Text("· \(summary)")
               .font(.footnote)
               .foregroundStyle(.tertiary)
-              .lineLimit(1)
+              .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
               .truncationMode(.tail)
           }
 
           Spacer(minLength: 8)
 
           Image(systemName: "chevron.right")
-            .font(.caption2.weight(.semibold))
+            .font(.caption.weight(.semibold))
+            .imageScale(.small)
             .foregroundStyle(.secondary)
             .rotationEffect(.degrees(configuration.isExpanded ? 90 : 0))
             .animation(
               reduceMotion ? nil : .snappy(duration: 0.22),
               value: configuration.isExpanded
             )
+            .accessibilityHidden(true)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
@@ -287,13 +290,15 @@ private struct PillThinkingBody: View {
             .font(.footnote.weight(.medium))
 
           Image(systemName: "chevron.right")
-            .font(.caption2.weight(.semibold))
+            .font(.caption.weight(.semibold))
+            .imageScale(.small)
             .foregroundStyle(.secondary)
             .rotationEffect(.degrees(configuration.isExpanded ? 90 : 0))
             .animation(
               reduceMotion ? nil : .snappy(duration: 0.22),
               value: configuration.isExpanded
             )
+            .accessibilityHidden(true)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
@@ -313,6 +318,7 @@ private struct PillThinkingBody: View {
       }
       .buttonStyle(.plain)
       .accessibilityIdentifier(ConversationAccessibilityID.thinkingHeader)
+      .accessibilityLabel(configuration.title)
       .accessibilityAddTraits(.isButton)
       .accessibilityHint(
         configuration.isExpanded
@@ -372,18 +378,21 @@ private struct MinimalThinkingBody: View {
             .foregroundStyle(.secondary)
 
           Image(systemName: "chevron.right")
-            .font(.caption2.weight(.semibold))
+            .font(.caption.weight(.semibold))
+            .imageScale(.small)
             .foregroundStyle(.tertiary)
             .rotationEffect(.degrees(configuration.isExpanded ? 90 : 0))
             .animation(
               reduceMotion ? nil : .snappy(duration: 0.18),
               value: configuration.isExpanded
             )
+            .accessibilityHidden(true)
         }
         .contentShape(Rectangle())
       }
       .buttonStyle(.plain)
       .accessibilityIdentifier(ConversationAccessibilityID.thinkingHeader)
+      .accessibilityLabel(configuration.title)
       .accessibilityAddTraits(.isButton)
       .accessibilityHint(
         configuration.isExpanded
