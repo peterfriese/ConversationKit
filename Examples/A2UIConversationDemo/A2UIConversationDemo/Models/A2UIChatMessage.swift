@@ -123,24 +123,32 @@ public enum A2UIDemoPresets {
   /// Model options exposed in ConversationKit's Liquid Glass model selector pill.
   public static let availableModels: [ComposerModelOption] = [
     ComposerModelOption(
-      id: "gemini-3-flash-preview",
-      name: "Gemini 3 Flash",
-      subtitle: "Firebase AI Logic · Frontier speed & A2UI generation",
+      id: "gemini-helium",
+      name: "Gemini Helium",
+      subtitle: "Firebase AI Logic · Latest Gemini 4 refresh & A2UI generation",
       badge: "Default",
-      symbolName: "bolt.fill",
+      symbolName: "sparkles",
       category: "Firebase AI Logic"
     ),
     ComposerModelOption(
-      id: "gemini-3.1-pro-preview",
-      name: "Gemini 3.1 Pro",
-      subtitle: "Firebase AI Logic · Deep agentic UI synthesis",
-      badge: "Pro",
+      id: "gemini-4-hydrogen",
+      name: "Gemini 4 Hydrogen",
+      subtitle: "Firebase AI Logic · High-efficiency coding & agentic UI",
+      badge: "Flagship",
       symbolName: "wand.and.stars",
       category: "Firebase AI Logic"
     ),
     ComposerModelOption(
-      id: "gemini-3.1-flash-lite-preview",
-      name: "Gemini 3.1 Flash Lite",
+      id: "gemini-3.8-flash",
+      name: "Gemini 3.8 Flash",
+      subtitle: "Firebase AI Logic · Frontier speed & multimodal UI",
+      badge: "Flash",
+      symbolName: "bolt.fill",
+      category: "Firebase AI Logic"
+    ),
+    ComposerModelOption(
+      id: "gemini-3.5-flash-lite",
+      name: "Gemini 3.5 Flash-Lite",
       subtitle: "Firebase AI Logic · Ultra-low latency UI streaming",
       badge: "Lite",
       symbolName: "hare.fill",
@@ -222,7 +230,7 @@ public enum A2UIDemoPresets {
       title: "Top NYC Restaurants",
       prompt: "Show me the top Chinese restaurants in New York with an interactive booking button.",
       symbolName: "fork.knife",
-      category: "A2A & Gemini 3"
+      category: "A2A & Gemini"
     ),
     PromptSuggestion(
       id: "suggest-invitation",

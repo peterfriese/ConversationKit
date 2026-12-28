@@ -46,7 +46,7 @@
 /* Begin PBXFileReference section */
 		889CF9AD2E1C5BB4000EE62F /* A2UIConversationDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = A2UIConversationDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2C000112E1C6219000EE62F /* examples (v1.0) */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "examples (v1.0)"; path = "../../../A2UI/a2ui/catalogs/basic/v1/examples"; sourceTree = "<group>"; };
-		A2C000132E1C6219000EE62F /* examples (v0.9.1) */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "examples (v0.9.1)"; path = "../../../A2UI/a2ui/specification/v0_9_1/catalogs/basic/examples"; sourceTree = "<group>"; };
+		A2C000132E1C6219000EE62F /* examples (v0.9.1) */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "examples (v0.9.1)"; path = "../../../A2UI/a2ui/catalogs/basic/v0_9_1/examples"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */

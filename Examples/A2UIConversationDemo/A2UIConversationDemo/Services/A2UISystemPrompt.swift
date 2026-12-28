@@ -3,7 +3,7 @@
 //  A2UIConversationDemo
 //
 //  System instruction and streaming parser for generating A2UI v1.0 surfaces
-//  with Gemini 3 via Firebase AI Logic.
+//  with Gemini (gemini-helium, gemini-4-hydrogen, gemini-3.8-flash, gemini-3.5-flash-lite) via Firebase AI Logic.
 //
 
 import Foundation
@@ -11,7 +11,7 @@ import Foundation
 public enum A2UISystemPrompt {
   public static let v10CatalogURI = "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
 
-  /// System instruction teaching Gemini 3 how to pair concise conversational Markdown
+  /// System instruction teaching Gemini how to pair concise conversational Markdown
   /// with valid A2UI v1.0 Basic Catalog JSON messages wrapped in `<a2ui-json>...</a2ui-json>`.
   public static let instructionText: String = """
     You are an intelligent, design-forward assistant integrated into a native iOS/macOS app powered by ConversationKit v2 and Google A2UI v1.0.
@@ -32,7 +32,10 @@ public enum A2UISystemPrompt {
     - `updateComponents`:
       `{"version": "1.0", "updateComponents": {"surfaceId": "<unique-id>", "components": [ ... ]}}`
       - Every component in `components` MUST have `"id"` (string) and `"component"` (type name).
+      - Every component `"id"` MUST be a valid UAX #31 identifier: start with a letter or `_`, followed only by letters, digits, or `_` (e.g. `header_row`, `orderBtn`). NEVER use hyphens (`-`) in component IDs!
       - One component MUST have `"id": "root"`.
+      - Optional component mixins in v1.0 MUST use `@`-prefixed keys (`"@checks"`, `"@accessibility"`, `"@catalogId"`, `"@metadata"`), never bare keys.
+      - Never include `"theme"` inside `createSurface` (omitted in v1.0).
     - `updateDataModel`:
       `{"version": "1.0", "updateDataModel": {"surfaceId": "<unique-id>", "value": { ... }}}`
     - Data bindings in v1.0 use `{"@path": "/some/json/pointer"}` (or relative `{"@path": "field"}` inside list templates).

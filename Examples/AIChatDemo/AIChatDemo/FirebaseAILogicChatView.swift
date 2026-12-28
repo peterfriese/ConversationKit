@@ -42,7 +42,7 @@ final class FirebaseAILogicChatViewModel {
     model =
       FirebaseAI
       .firebaseAI(backend: .googleAI())
-      .generativeModel(modelName: "gemini-2.5-flash")
+      .generativeModel(modelName: "gemini-helium")
 
     let history = [
       ModelContent(role: "model", parts: firstMessage.content ?? "")

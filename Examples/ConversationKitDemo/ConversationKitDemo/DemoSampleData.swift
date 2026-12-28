@@ -543,17 +543,17 @@ enum DemoSampleData {
       category: "Anthropic"
     ),
     ComposerModelOption(
-      id: "gemini-3-pro",
-      name: "Gemini 3 Pro",
-      subtitle: "Deep multimodal & code analysis",
-      badge: "Pro",
+      id: "gemini-4-hydrogen",
+      name: "Gemini 4 Hydrogen",
+      subtitle: "High-efficiency multimodal & coding",
+      badge: "Flagship",
       symbolName: "wand.and.stars",
       category: "Google"
     ),
     ComposerModelOption(
-      id: "gemini-3-flash",
-      name: "Gemini 3 Flash",
-      subtitle: "High speed multimodal",
+      id: "gemini-helium",
+      name: "Gemini Helium",
+      subtitle: "Latest Gemini 4 refresh",
       badge: "Fast",
       symbolName: "bolt.fill",
       category: "Google"

@@ -47,9 +47,10 @@ public enum CatalogExamplesStore: Sendable {
   ) -> (example: BundledA2UIExample, messages: [String])? {
     let lower = query.lowercased()
     guard
-      let match = examples.first(where: {
-        $0.slug.lowercased().contains(lower) || $0.title.lowercased().contains(lower)
-      })
+      let match = examples.first(where: { $0.slug.lowercased() == lower })
+        ?? examples.first(where: {
+          $0.slug.lowercased().contains(lower) || $0.title.lowercased().contains(lower)
+        })
     else {
       return nil
     }

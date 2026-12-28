@@ -3,7 +3,7 @@
 //  A2UIConversationDemo
 //
 //  Main ConversationKit v2 + A2UI v1.0 host view with Liquid Glass composer styles,
-//  Gemini 3 / Local A2A model switching, slash commands, and surface inspector sheets.
+//  Gemini / Local A2A model switching, slash commands, and surface inspector sheets.
 //
 
 import ConversationKit

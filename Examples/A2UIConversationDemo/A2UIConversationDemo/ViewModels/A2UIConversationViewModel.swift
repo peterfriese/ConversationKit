@@ -3,7 +3,7 @@
 //  A2UIConversationDemo
 //
 //  Coordinates ConversationKit v2 turns, A2UI MessageProcessor surface rendering,
-//  Firebase AI Logic (Gemini 3 Flash / 3.1 Pro), Local A2UI Agent Server (A2A),
+//  Firebase AI Logic (Gemini Helium / Gemini 4 Hydrogen / Gemini 3.8 Flash / Gemini 3.5 Flash-Lite), Local A2UI Agent Server (A2A),
 //  and two-way interactive surface actions.
 //
 
@@ -189,7 +189,7 @@ public final class A2UIConversationViewModel {
     var rawMessages: [String] = []
 
     if let match = CatalogExamplesStore.messagesForExample(
-      matching: "13_coffee-order",
+      matching: "coffee-order",
       targetSurfaceID: welcomeSurfaceID,
       in: bundledExamples
     ) {
@@ -201,7 +201,7 @@ public final class A2UIConversationViewModel {
       content: """
         Welcome to **A2UI × ConversationKit v2**!
 
-        Below is a live **A2UI v1.0 Basic Catalog** surface rendered directly inside this conversation turn. Try tapping **Purchase** on the card, typing `/invitation` or `/dashboard`, or asking **Gemini 3 Flash** to design any interactive UI on the fly.
+        Below is a live **A2UI v1.0 Basic Catalog** surface rendered directly inside this conversation turn. Try tapping **Purchase** on the card, typing `/invitation` or `/dashboard`, or asking **Gemini Helium** to design any interactive UI on the fly.
         """,
       participant: .other,
       surfaceIDs: surfaceIDs,
@@ -251,7 +251,7 @@ public final class A2UIConversationViewModel {
     // 1. Append the user's message preserving `submission.message.id` for zero-jitter Optimistic UI deduplication.
     messages.append(submission.message)
 
-    let activeModelID = submission.selectedModel?.id ?? selectedModel?.id ?? "gemini-3-flash-preview"
+    let activeModelID = submission.selectedModel?.id ?? selectedModel?.id ?? "gemini-helium"
     let commandTrigger = submission.command?.trigger ?? detectLeadingCommandTrigger(in: submission.text)
 
     // 2. Check if the user triggered a deterministic catalog slash command (/coffee, /invitation, /dashboard, /workout, /music)
@@ -267,7 +267,7 @@ public final class A2UIConversationViewModel {
       return
     }
 
-    // 4. Route to live Gemini 3 via Firebase AI Logic
+    // 4. Route to live Gemini via Firebase AI Logic
     await runGeminiTurn(promptText: submission.text, modelID: activeModelID)
   }
 
@@ -294,7 +294,7 @@ public final class A2UIConversationViewModel {
     )
   }
 
-  // MARK: - Live Gemini 3 Turn (Firebase AI Logic)
+  // MARK: - Live Gemini Turn (Firebase AI Logic)
 
   private func runGeminiTurn(promptText: String, modelID: String) async {
     let assistantID = UUID().uuidString
@@ -318,7 +318,7 @@ public final class A2UIConversationViewModel {
         selectedModelID: modelID,
         messageError: MessageError(
           message: "Missing GoogleService-Info.plist",
-          detail: "Add GoogleService-Info.plist to enable live Firebase AI Logic (Gemini 3) turns.",
+          detail: "Add GoogleService-Info.plist to enable live Firebase AI Logic (Gemini) turns.",
           isRetryable: false
         )
       )
@@ -391,6 +391,8 @@ public final class A2UIConversationViewModel {
           2) On `Button`, use `"child": "<text_component_id>"` (never `"text"` directly on `Button`).
           3) On `ChoicePicker`, the bound value in `updateDataModel` must be an array of strings (e.g. `["optionA"]`).
           4) Include `"id": "root"` in `updateComponents`.
+          5) Every component `"id"` MUST be a valid UAX #31 identifier (start with a letter or `_`, and use only letters, digits, or `_` — NEVER hyphens `-`).
+          6) Component mixins MUST use `@`-prefixed keys (`@checks`, `@accessibility`, `@catalogId`, `@metadata`), never bare `checks` or `accessibility`.
           """
         lastTurnValidationError = nil
         let (retryText, retryRawMessages) = try await streamFromGeminiChat(
@@ -598,24 +600,24 @@ public final class A2UIConversationViewModel {
   ) async -> Bool {
     let mapping: [String: (query: String, intro: String)] = [
       "coffee": (
-        "13_coffee-order",
-        "Here is your interactive **Sunrise Coffee** order card (`13_coffee-order.json`). Tap **Purchase** to trigger the two-way A2UI action loop!"
+        "coffee-order",
+        "Here is your interactive **Sunrise Coffee** order card (`coffee-order.json`). Tap **Purchase** to trigger the two-way A2UI action loop!"
       ),
       "invitation": (
-        "30_live-invitation-builder",
-        "Here is the **Live Invitation Builder** (`30_live-invitation-builder.json`). Edit the event fields on the left to watch the bound invitation preview update in real time!"
+        "live-invitation-builder",
+        "Here is the **Live Invitation Builder** (`live-invitation-builder.json`). Edit the event fields on the left to watch the bound invitation preview update in real time!"
       ),
       "dashboard": (
-        "31_incremental-dashboard",
-        "Streaming the **Incremental System Dashboard** (`31_incremental-dashboard.json`) step-by-step into the active turn runway:"
+        "incremental-dashboard",
+        "Streaming the **Incremental System Dashboard** (`incremental-dashboard.json`) step-by-step into the active turn runway:"
       ),
       "workout": (
-        "16_workout-summary",
-        "Here is your **Workout Summary** surface (`16_workout-summary.json`) rendered with `BasicCatalogSwiftUI`:"
+        "workout-summary",
+        "Here is your **Workout Summary** surface (`workout-summary.json`) rendered with `BasicCatalogSwiftUI`:"
       ),
       "music": (
-        "06_music-player",
-        "Here is the **A2UI Music Player** surface (`06_music-player.json`):"
+        "music-player",
+        "Here is the **A2UI Music Player** surface (`music-player.json`):"
       ),
     ]
 
@@ -766,7 +768,7 @@ public final class A2UIConversationViewModel {
     // 2. If the user tapped "purchase" on the bundled Coffee Order card, immediately stream the Purchase Complete receipt card
     if actionName == "purchase",
       let receiptMatch = CatalogExamplesStore.messagesForExample(
-        matching: "11_purchase-complete",
+        matching: "purchase-complete",
         targetSurfaceID: "receipt-\(UUID().uuidString.prefix(6))",
         in: bundledExamples
       )
@@ -774,14 +776,14 @@ public final class A2UIConversationViewModel {
       await streamCatalogMessagesTurn(
         assistantID: UUID().uuidString,
         title: "Purchase Complete",
-        markdownIntro: "Your **Sunrise Coffee** order has been confirmed! Here is your live A2UI receipt card (`11_purchase-complete.json`):",
+        markdownIntro: "Your **Sunrise Coffee** order has been confirmed! Here is your live A2UI receipt card (`purchase-complete.json`):",
         rawMessages: receiptMatch.messages
       )
       return
     }
 
-    // 3. Forward any other A2UI surface action + live DataModel snapshot to Gemini 3 Flash / 3.1 Pro
-    let activeModelID = selectedModel?.id ?? "gemini-3-flash-preview"
+    // 3. Forward any other A2UI surface action + live DataModel snapshot to Gemini
+    let activeModelID = selectedModel?.id ?? "gemini-helium"
     let followUpPrompt = """
       The user just triggered the A2UI action "\(actionName)" (sourceComponentId: "\(action.sourceComponentID ?? "button")") on surface "\(surfaceID)".
       Action context: \(contextJSON)
