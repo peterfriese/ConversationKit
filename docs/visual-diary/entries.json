@@ -81,6 +81,44 @@
           "target": "after"
         }
       ]
+    },
+    {
+      "id": "lk-05-aichatdemo-tabs",
+      "code": "LK-05",
+      "phase": "Phase 4",
+      "area": "Navigation & Sample Craft",
+      "title": "Distinct Tab Icons, Concise Labels & Sample Polish",
+      "date": "2026-12-28",
+      "commit": "8701876",
+      "formFactor": "phone",
+      "summary": "Replaced duplicate cloud SF Symbols and verbose \"Firebase AI (meta)\" tab labels in AIChatDemo with concise On-Device / Cloud / Metadata tabs, guarded FirebaseApp.configure(), promoted .caption2 metadata labels to .caption, and added stable IDs + ContentUnavailableView.search to A2UIConversationDemo.",
+      "media": {
+        "before": "media/lk-05-aichatdemo-tabs-before.jpg",
+        "after": "media/lk-05-aichatdemo-tabs-after.jpg",
+        "beforeLabel": "Before (duplicate cloud icon + verbose label)",
+        "afterLabel": "After (On-Device / Cloud / Metadata)"
+      },
+      "notes": {
+        "before": "AIChatDemo used identical cloud icons for both Firebase tabs and a cramped \"Firebase AI (meta)\" label; metadata views used 12 .caption2 labels and A2UIInspectorSheet keyed ForEach on \\.offset.",
+        "after": "Floating Liquid Glass tabs now show distinct SF Symbols (cpu, cloud, chart.bar.doc.horizontal) with concise one-word labels, all sample Lickable AST errors are eliminated (0 errors across all 3 samples), and empty search states use native ContentUnavailableView.search.",
+        "why": "Follows Apple HIG tab bar clarity, Dynamic Type legibility, and stable SwiftUI identity guidelines across all reference sample apps."
+      },
+      "callouts": [
+        {
+          "x": 78,
+          "y": 93,
+          "pos": "tl",
+          "text": "Duplicate cloud icon & verbose \"Firebase AI (meta)\"",
+          "target": "before"
+        },
+        {
+          "x": 72,
+          "y": 93,
+          "pos": "tl",
+          "text": "Distinct chart icon & concise \"Metadata\" label",
+          "target": "after"
+        }
+      ]
     }
   ]
 }
