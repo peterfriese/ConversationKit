@@ -87,7 +87,7 @@ public struct MessageActionBarView: View {
   }
 
   public var body: some View {
-    HStack(alignment: .center, spacing: 14) {
+    HStack(alignment: .center, spacing: 2) {
       copyButton
       regenerateButton
       thumbsUpButton
@@ -96,7 +96,7 @@ public struct MessageActionBarView: View {
 
       Spacer(minLength: 0)
     }
-    .padding(.top, 2)
+    .padding(.leading, -10)
     .onChange(of: feedback) { _, newValue in
       localFeedback = newValue
     }
@@ -117,9 +117,9 @@ public struct MessageActionBarView: View {
       }
     } label: {
       Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
-        .font(.system(size: 13, weight: .medium))
+        .font(.footnote.weight(.medium))
         .foregroundStyle(didCopy ? Color.green : Color.secondary)
-        .frame(width: 28, height: 28)
+        .frame(minWidth: 44, minHeight: 44)
         .contentShape(Rectangle())
         .contentTransition(.symbolEffect(.replace))
     }
@@ -138,9 +138,9 @@ public struct MessageActionBarView: View {
       }
     } label: {
       Image(systemName: "arrow.clockwise")
-        .font(.system(size: 13, weight: .medium))
+        .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
-        .frame(width: 28, height: 28)
+        .frame(minWidth: 44, minHeight: 44)
         .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
@@ -154,9 +154,9 @@ public struct MessageActionBarView: View {
       toggleFeedback(.thumbsUp)
     } label: {
       Image(systemName: isSelected ? "hand.thumbsup.fill" : "hand.thumbsup")
-        .font(.system(size: 13, weight: .medium))
+        .font(.footnote.weight(.medium))
         .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
-        .frame(width: 28, height: 28)
+        .frame(minWidth: 44, minHeight: 44)
         .contentShape(Rectangle())
         .contentTransition(.symbolEffect(.replace))
     }
@@ -172,9 +172,9 @@ public struct MessageActionBarView: View {
       toggleFeedback(.thumbsDown)
     } label: {
       Image(systemName: isSelected ? "hand.thumbsdown.fill" : "hand.thumbsdown")
-        .font(.system(size: 13, weight: .medium))
+        .font(.footnote.weight(.medium))
         .foregroundStyle(isSelected ? Color.orange : Color.secondary)
-        .frame(width: 28, height: 28)
+        .frame(minWidth: 44, minHeight: 44)
         .contentShape(Rectangle())
         .contentTransition(.symbolEffect(.replace))
     }
@@ -187,12 +187,13 @@ public struct MessageActionBarView: View {
   private var shareButton: some View {
     ShareLink(item: content) {
       Image(systemName: "square.and.arrow.up")
-        .font(.system(size: 13, weight: .medium))
+        .font(.footnote.weight(.medium))
         .foregroundStyle(.secondary)
-        .frame(width: 28, height: 28)
+        .frame(minWidth: 44, minHeight: 44)
         .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
+    .contentShape(Rectangle())
     .accessibilityIdentifier(ConversationAccessibilityID.messageShareButton(messageID))
     .accessibilityLabel("Share message")
   }

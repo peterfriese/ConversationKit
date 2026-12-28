@@ -111,7 +111,7 @@ public struct ComposerTokensBar: View {
 
     HStack(spacing: 5) {
       Image(systemName: token.symbolName)
-        .font(.system(size: 11, weight: .semibold))
+        .font(.caption.weight(.semibold))
         .foregroundStyle(tintColor)
 
       Text(token.displayText)
@@ -124,13 +124,15 @@ public struct ComposerTokensBar: View {
         onRemove(token)
       } label: {
         Image(systemName: "xmark")
-          .font(.system(size: 9, weight: .bold))
+          .font(.caption.weight(.bold))
+          .imageScale(.small)
           .foregroundStyle(isHighlighted ? Color.red : Color.secondary)
-          .frame(width: 16, height: 16)
+          .frame(width: 18, height: 18)
           .background(
             (isHighlighted ? Color.red : Color.primary).opacity(0.10),
             in: Circle()
           )
+          .contentShape(Circle())
       }
       .buttonStyle(.plain)
       .accessibilityIdentifier(ConversationAccessibilityID.composerTokenRemoveButton(token.id))
@@ -402,7 +404,7 @@ public struct ComposerModelSelectorMenu: View {
     let current = activeModel
     ZStack(alignment: .topTrailing) {
       Image(systemName: current?.symbolName ?? "sparkles")
-        .font(.system(size: 15, weight: .semibold))
+        .font(.callout.weight(.semibold))
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -425,7 +427,7 @@ public struct ComposerModelSelectorMenu: View {
     let current = activeModel
     HStack(spacing: 6) {
       Image(systemName: current?.symbolName ?? "sparkles")
-        .font(.system(size: 12, weight: .semibold))
+        .font(.caption.weight(.semibold))
         .foregroundStyle(.secondary)
 
       Text(current?.name ?? "Model")
@@ -437,7 +439,8 @@ public struct ComposerModelSelectorMenu: View {
         HStack(spacing: 3) {
           ForEach(activeCapabilitiesList) { cap in
             Image(systemName: cap.symbolName)
-              .font(.system(size: 10, weight: .semibold))
+              .font(.caption.weight(.semibold))
+              .imageScale(.small)
               .foregroundStyle(Color.accentColor)
           }
         }
@@ -445,7 +448,8 @@ public struct ComposerModelSelectorMenu: View {
       }
 
       Image(systemName: "chevron.up.chevron.down")
-        .font(.system(size: 9, weight: .semibold))
+        .font(.caption.weight(.semibold))
+        .imageScale(.small)
         .foregroundStyle(.secondary)
     }
     .padding(.horizontal, 10)

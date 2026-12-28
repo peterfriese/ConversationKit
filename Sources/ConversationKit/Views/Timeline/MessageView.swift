@@ -346,7 +346,8 @@ private struct UserMessageTokensRowView: View {
       ForEach(tokens) { token in
         HStack(spacing: 4) {
           Image(systemName: token.symbolName)
-            .font(.system(size: 10, weight: .semibold))
+            .font(.caption.weight(.semibold))
+            .imageScale(.small)
 
           Text(token.displayText)
             .font(.caption.weight(.semibold))
@@ -584,12 +585,13 @@ private struct SentImageCollageTile: View {
       }
       .frame(width: size.width, height: size.height)
       .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-      .overlay {
-        RoundedRectangle(cornerRadius: 14, style: .continuous)
-          .strokeBorder(Color.platformSeparator.opacity(0.45), lineWidth: 0.5)
+        .overlay {
+          RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .strokeBorder(Color.platformSeparator.opacity(0.45), lineWidth: 0.5)
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
       }
-    }
-    .buttonStyle(.plain)
+      .buttonStyle(.plain)
     .accessibilityLabel(
       overflowCount > 0
         ? "\(attachment.filename), plus \(overflowCount) more images"
@@ -625,7 +627,7 @@ private struct SentDocumentAttachmentCard: View {
               .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
           } else {
             Image(systemName: attachment.symbolName)
-              .font(.system(size: 16, weight: .semibold))
+              .font(.callout.weight(.semibold))
               .foregroundStyle(attachment.kind.accentColor)
           }
         }
@@ -653,12 +655,13 @@ private struct SentDocumentAttachmentCard: View {
         Color.platformSecondaryBackground,
         in: RoundedRectangle(cornerRadius: 14, style: .continuous)
       )
-      .overlay {
-        RoundedRectangle(cornerRadius: 14, style: .continuous)
-          .strokeBorder(Color.platformSeparator.opacity(0.45), lineWidth: 0.5)
+        .overlay {
+          RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .strokeBorder(Color.platformSeparator.opacity(0.45), lineWidth: 0.5)
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
       }
-    }
-    .buttonStyle(.plain)
+      .buttonStyle(.plain)
     .accessibilityLabel("\(attachment.filename), \(attachment.formattedSubtitle)")
     .accessibilityHint("Double-tap to preview document with QuickLook")
     .task(id: attachment.id) {

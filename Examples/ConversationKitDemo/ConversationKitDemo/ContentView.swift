@@ -85,14 +85,6 @@ struct ContentView: View {
             attachSimulatedUploadingFile()
           }
         }
-        .messageActions { message in
-          if let content = message.content, !content.isEmpty {
-            ShareLink(item: content) {
-              Label("Share", systemImage: "square.and.arrow.up")
-            }
-            .labelStyle(.iconOnly)
-          }
-        }
         .onApprovalDecision { request, decision in
           resolveApproval(request: request, decision: decision)
         }
@@ -127,9 +119,9 @@ struct ContentView: View {
   private var emptyPlaceholder: some View {
     VStack(spacing: 14) {
       Image(systemName: "bubble.left.and.text.bubble.right")
-        .font(.system(size: 40, weight: .semibold))
+        .font(.largeTitle.weight(.semibold))
         .foregroundStyle(.tint)
-        .padding(16)
+        .padding(18)
         .background(Color.accentColor.opacity(0.12), in: Circle())
 
       Text("What would you like to explore?")

@@ -81,11 +81,11 @@ public struct ScrollToBottomButton: View {
         }
 
         Image(systemName: "arrow.down")
-          .font(.system(size: 14, weight: .semibold))
+          .font(.subheadline.weight(.semibold))
           .foregroundStyle(.primary)
       }
       .padding(.horizontal, hasUnreadBelowFold ? 14 : 0)
-      .frame(width: hasUnreadBelowFold ? nil : 40, height: 40)
+      .frame(width: hasUnreadBelowFold ? nil : 44, height: 44)
       .fixedSize(horizontal: true, vertical: false)
       .contentShape(hasUnreadBelowFold ? AnyShape(Capsule()) : AnyShape(Circle()))
     }

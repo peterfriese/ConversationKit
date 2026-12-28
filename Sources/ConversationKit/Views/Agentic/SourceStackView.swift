@@ -218,7 +218,9 @@ private struct DomainInitialBadge: View {
         .fill(tintColor.opacity(0.18))
 
       Text(initialLetter)
-        .font(.system(size: 10, weight: .bold, design: .rounded))
+        .font(.caption.weight(.bold))
+        .fontDesign(.rounded)
+        .minimumScaleFactor(0.75)
         .foregroundStyle(tintColor)
     }
     .frame(width: 20, height: 20)

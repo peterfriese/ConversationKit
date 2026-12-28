@@ -234,7 +234,8 @@ public struct AttachmentPreviewCard: View {
 
         HStack(spacing: 6) {
           Text(fileExtensionBadgeText)
-            .font(.system(size: 9, weight: .bold, design: .rounded))
+            .font(.caption.weight(.bold))
+            .fontDesign(.rounded)
             .foregroundStyle(attachment.kind.accentColor)
             .padding(.horizontal, 5)
             .padding(.vertical, 2)
@@ -286,7 +287,7 @@ public struct AttachmentPreviewCard: View {
           .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
       } else {
         Image(systemName: attachment.symbolName)
-          .font(.system(size: 18, weight: .semibold))
+          .font(.title3.weight(.semibold))
           .foregroundStyle(attachment.kind.accentColor)
       }
     }
@@ -326,15 +327,17 @@ public struct AttachmentPreviewCard: View {
         } label: {
           VStack(spacing: 3) {
             Image(systemName: "arrow.clockwise")
-              .font(.system(size: 15, weight: .bold))
+              .font(.subheadline.weight(.bold))
               .foregroundStyle(.white)
               .frame(width: 30, height: 30)
               .background(Color.red.opacity(0.9), in: Circle())
 
             Text("Retry")
-              .font(.system(size: 10, weight: .semibold))
+              .font(.caption.weight(.semibold))
               .foregroundStyle(.white)
           }
+          .frame(minWidth: 44, minHeight: 44)
+          .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(
@@ -351,10 +354,11 @@ public struct AttachmentPreviewCard: View {
       onRemove()
     } label: {
       Image(systemName: "xmark.circle.fill")
-        .font(.system(size: 18, weight: .semibold))
+        .font(.title3.weight(.semibold))
         .symbolRenderingMode(.palette)
         .foregroundStyle(.white, Color.black.opacity(0.68))
         .background(Circle().fill(Color.platformSecondaryBackground.opacity(0.2)))
+        .contentShape(Circle())
     }
     .buttonStyle(.plain)
     .accessibilityIdentifier(

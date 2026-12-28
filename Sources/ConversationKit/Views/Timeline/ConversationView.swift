@@ -15,6 +15,8 @@ import SwiftUI
 /// Lightweight value snapshot extracted inside `.onScrollGeometryChange` so scroll state updates
 /// only fire when geometry metrics meaningfully change.
 private struct ScrollGeometrySnapshot: Equatable, Sendable {
+  let containerWidth: CGFloat
+  let bottomInset: CGFloat
   let unoccludedCandidateHeight: CGFloat
   let fullContainerRunway: CGFloat
   let distanceFromBottom: CGFloat
@@ -75,6 +77,7 @@ public struct ConversationView<MessageType: Message, Content: View>: View {
   @Environment(\.composerTokensBox) private var environmentTokensBox
   @Environment(\.conversationDisclaimer) private var conversationDisclaimer
   @Environment(\.emptyConversationView) private var emptyConversationView
+  @Environment(\.conversationMaxContentWidth) private var maxContentWidth
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   // MARK: - Internal State
@@ -94,6 +97,7 @@ public struct ConversationView<MessageType: Message, Content: View>: View {
 
   // Scroll & Unoccluded Viewport Runway State (`[MF-3]`, `AC-14`)
   @State private var lockedUnoccludedHeight: CGFloat = 0
+  @State private var lockedViewportWidth: CGFloat = 0
   @State private var isScrolledAwayFromBottom: Bool = false
 
   private static var bottomAnchorID: String { "timeline.bottomAnchor" }
@@ -240,15 +244,20 @@ public struct ConversationView<MessageType: Message, Content: View>: View {
 
   public var body: some View {
     ScrollViewReader { proxy in
-      ZStack(alignment: .bottomTrailing) {
+      ZStack(alignment: .bottom) {
         timelineScrollView(proxy: proxy)
 
         if isScrolledAwayFromBottom && !displayedMessages.isEmpty {
-          ScrollToBottomButton(hasUnreadBelowFold: isGenerating) {
-            scrollToBottom(proxy: proxy)
+          HStack {
+            Spacer(minLength: 0)
+            ScrollToBottomButton(hasUnreadBelowFold: isGenerating) {
+              scrollToBottom(proxy: proxy)
+            }
           }
           .padding(.trailing, 16)
           .padding(.bottom, 12)
+          .frame(maxWidth: maxContentWidth ?? .infinity)
+          .frame(maxWidth: .infinity, alignment: .center)
           .transition(
             reduceMotion
               ? .opacity
@@ -333,6 +342,8 @@ public struct ConversationView<MessageType: Message, Content: View>: View {
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .padding(.bottom, 16)
+        .frame(maxWidth: maxContentWidth ?? .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .center)
         .background(alignment: .bottom) {
           Color.clear
             .frame(height: 1)
@@ -378,15 +389,25 @@ public struct ConversationView<MessageType: Message, Content: View>: View {
         geo.contentSize.height - geo.visibleRect.maxY
       )
       return ScrollGeometrySnapshot(
+        containerWidth: geo.containerSize.width,
+        bottomInset: geo.contentInsets.bottom,
         unoccludedCandidateHeight: availableRunway,
         fullContainerRunway: fullContainerRunway,
         distanceFromBottom: distanceFromBottom
       )
     } action: { _, snapshot in
-      // [MF-3]: Lock unoccluded viewport height so transient keyboard or suggestion chip dismissal insets
-      // never shrink activeTurnMinHeight below the full post-dismissal viewport height.
+      // [MF-3]: Lock unoccluded viewport height while the software keyboard or suggestion chips are transient,
+      // while resetting cleanly on posture/orientation/window resizes (iPhone Duo fold/unfold, iPad Split View, macOS).
       let candidateMax = max(snapshot.unoccludedCandidateHeight, snapshot.fullContainerRunway)
-      if candidateMax > lockedUnoccludedHeight {
+      let widthChanged = abs(snapshot.containerWidth - lockedViewportWidth) > 1
+      let isKeyboardLikelyVisible = isComposerFocused || snapshot.bottomInset >= 180
+
+      if widthChanged {
+        lockedViewportWidth = snapshot.containerWidth
+        lockedUnoccludedHeight = candidateMax
+      } else if !isKeyboardLikelyVisible && abs(candidateMax - lockedUnoccludedHeight) > 8 {
+        lockedUnoccludedHeight = candidateMax
+      } else if candidateMax > lockedUnoccludedHeight {
         lockedUnoccludedHeight = candidateMax
       }
 
@@ -487,6 +508,8 @@ public struct ConversationView<MessageType: Message, Content: View>: View {
           .accessibilityIdentifier(ConversationAccessibilityID.disclaimerView)
       }
     }
+    .frame(maxWidth: maxContentWidth ?? .infinity)
+    .frame(maxWidth: .infinity, alignment: .center)
     .animation(
       reduceMotion ? nil : .snappy(duration: 0.2),
       value: shouldShowSuggestionChips

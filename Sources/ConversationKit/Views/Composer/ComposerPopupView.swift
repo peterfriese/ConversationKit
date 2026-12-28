@@ -284,7 +284,7 @@ public struct ComposerPopupView: View {
     }
 
     Image(systemName: item.symbolName)
-      .font(.system(size: 13, weight: .semibold))
+      .font(.footnote.weight(.semibold))
       .foregroundStyle(tint)
       .frame(width: 28, height: 28)
       .background(

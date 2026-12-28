@@ -520,6 +520,10 @@ extension EnvironmentValues {
   /// tool call, or Markdown token arrives (defaults to `"Working…"`).
   @Entry public var workingStateTitle: String = "Working…"
 
+  /// Optional maximum readable column width for the timeline and composer on wide canvases
+  /// (iPad, unfolded iPhone Duo, and macOS). Defaults to `740pt`; set to `nil` for full-bleed width.
+  @Entry public var conversationMaxContentWidth: CGFloat? = 740
+
   /// Optional custom message action bar builder.
   @Entry public var messageActions: MessageActionsBuilder? = nil
 
@@ -758,5 +762,13 @@ extension View {
   /// - Parameter enabled: Whether streaming haptics are enabled (`true` by default).
   public func streamingHapticsEnabled(_ enabled: Bool = true) -> some View {
     environment(\.streamingHaptics, enabled ? .punchy : .disabled)
+  }
+
+  /// Constrains the centered readable column width of the conversation timeline and composer on wide
+  /// canvases (iPad, unfolded iPhone Duo, and macOS). Defaults to `740pt`; pass `nil` for full-bleed width.
+  ///
+  /// - Parameter maxWidth: Maximum column width in points, or `nil` to disable the readable-width cap.
+  public func conversationMaxContentWidth(_ maxWidth: CGFloat?) -> some View {
+    environment(\.conversationMaxContentWidth, maxWidth)
   }
 }

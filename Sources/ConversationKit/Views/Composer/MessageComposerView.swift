@@ -413,7 +413,7 @@ public struct MessageComposerView: View {
       action()
     } label: {
       Image(systemName: "waveform")
-        .font(.system(size: 14, weight: .semibold))
+        .font(.subheadline.weight(.semibold))
         .foregroundStyle(.secondary)
         .frame(width: 32, height: 32)
         .contentShape(Circle())
@@ -429,7 +429,7 @@ public struct MessageComposerView: View {
       handlePrimaryAction()
     } label: {
       Image(systemName: isGenerating ? "stop.fill" : "arrow.up")
-        .font(isGenerating ? .system(size: 12, weight: .black) : .system(size: 15, weight: .semibold))
+        .font(isGenerating ? .caption.weight(.black) : .subheadline.weight(.semibold))
         .foregroundStyle(Color.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Circle())
@@ -451,7 +451,7 @@ public struct MessageComposerView: View {
       dismissKeyboard()
     } label: {
       Image(systemName: "keyboard.chevron.compact.down")
-        .font(.system(size: 15, weight: .regular))
+        .font(.subheadline.weight(.regular))
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Circle())
@@ -907,7 +907,7 @@ private struct ComposerAttachmentMenuView: View {
 
   private var iconLabel: some View {
     Image(systemName: "plus")
-      .font(.system(size: isBorderless ? 16 : (effectiveDiameter > 34 ? 18 : 15), weight: .medium))
+      .font(isBorderless ? .callout.weight(.medium) : (effectiveDiameter > 34 ? .title3.weight(.medium) : .subheadline.weight(.medium)))
       .foregroundStyle(.primary)
       .frame(maxWidth: .infinity, maxHeight: .infinity)
       .contentShape(Circle())
@@ -944,6 +944,7 @@ private struct ComposerAttachmentMenuView: View {
           .opacity(isMenuHitTargetOverlay ? 0.0 : 1.0)
       }
       .frame(width: effectiveDiameter, height: effectiveDiameter)
+      .contentShape(Circle())
       .menuStyle(.button)
       .buttonStyle(.plain)
       .accessibilityIdentifier(ConversationAccessibilityID.attachmentButton)
