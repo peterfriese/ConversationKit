@@ -1,0 +1,86 @@
+{
+  "title": "ConversationKit \u2014 Visual Craft Diary",
+  "subtitle": "Before & after UI evolution across iPhone, iPhone Duo, iPad, and macOS",
+  "repo": "ConversationKit",
+  "branch": "v2",
+  "defaultView": "timeline",
+  "defaultMode": "side",
+  "entries": [
+    {
+      "id": "lk-01-action-bar-targets",
+      "code": "LK-01",
+      "phase": "Phase 1",
+      "area": "Accessibility & Feel",
+      "title": "44pt Action Bar Targets, Dynamic Type & Restraint",
+      "date": "2026-12-28",
+      "commit": "5db5df4",
+      "formFactor": "phone",
+      "summary": "Replaced all 26 fixed .system(size:) fonts across SDK controls with semantic Dynamic Type styles, expanded MessageActionBarView and ScrollToBottomButton hit targets to 44x44pt, and removed the redundant duplicate Share button in ConversationKitDemo.",
+      "media": {
+        "before": "media/lk-01-action-bar-before.jpg",
+        "after": "media/lk-01-action-bar-after.jpg",
+        "beforeLabel": "Before (28pt targets + duplicate Share)",
+        "afterLabel": "After (44pt targets + semantic type)"
+      },
+      "notes": {
+        "before": "MessageActionBarView buttons used 28x28pt frames with fixed 13pt fonts, and ConversationKitDemo registered a second blue ShareLink right next to the built-in Share action.",
+        "after": "Every action button now has a >=44x44pt touch target aligned to the leading prose edge with semantic Dynamic Type icons, and the redundant Share chrome is removed.",
+        "why": "Follows Apple HIG touch-target (>=44pt), Dynamic Type, and Cupertino Restraint principles; drops Lickable SDK AST errors from 34 to 8 (0 fixed-font errors)."
+      },
+      "callouts": [
+        {
+          "x": 30,
+          "y": 77,
+          "pos": "top",
+          "text": "44x44pt hit targets with Dynamic Type icons",
+          "target": "after"
+        },
+        {
+          "x": 93,
+          "y": 77,
+          "pos": "tl",
+          "text": "Duplicate ShareLink removed",
+          "target": "before"
+        }
+      ]
+    },
+    {
+      "id": "lk-02-wide-canvas-column",
+      "code": "LK-02",
+      "phase": "Phase 2",
+      "area": "Adaptivity & Continuity",
+      "title": "Centered 740pt Readable Column & Posture-Aware Runway",
+      "date": "2026-12-28",
+      "commit": "5db5df4",
+      "formFactor": "tablet",
+      "summary": "Added configurable .conversationMaxContentWidth(_:) (default 740pt) centering the timeline, Liquid Glass composer, suggestion chips, and Scroll-to-Bottom pill on wide canvases, plus non-monotonic viewport runway resizing on fold/unfold, rotation, and window resize.",
+      "media": {
+        "before": "media/lk-02-wide-column-before.jpg",
+        "after": "media/lk-02-wide-column-after.jpg",
+        "beforeLabel": "Before (edge-to-edge 1024pt)",
+        "afterLabel": "After (centered 740pt column)"
+      },
+      "notes": {
+        "before": "Timeline prose, thinking cards, suggestion chips, and composer stretched across the full 1024pt landscape width, and lockedUnoccludedHeight never shrank after rotation or posture changes.",
+        "after": "Prose and floating chrome align cleanly within a 740pt centered reading column while ScrollView stays edge-to-edge; activeTurnMinHeight adapts cleanly when width or un-keyboarded height changes.",
+        "why": "Matches Apple Notes & Mail reading ergonomics on iPad, unfolded iPhone Duo, and macOS while preserving zero-jitter Top-Floating Turn physics."
+      },
+      "callouts": [
+        {
+          "x": 50,
+          "y": 35,
+          "pos": "top",
+          "text": "Centered 740pt readable prose column",
+          "target": "after"
+        },
+        {
+          "x": 83,
+          "y": 76,
+          "pos": "tl",
+          "text": "44x44pt Scroll-to-Bottom pill aligned to column",
+          "target": "after"
+        }
+      ]
+    }
+  ]
+}
