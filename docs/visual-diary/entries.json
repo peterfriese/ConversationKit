@@ -119,6 +119,82 @@
           "target": "after"
         }
       ]
+    },
+    {
+      "id": "lk-06-ax-dynamic-type",
+      "code": "LK-06",
+      "phase": "Phase 5",
+      "area": "Accessibility & Dynamic Type",
+      "title": "AX XXL Chrome Containment & Zero-Error SDK AST",
+      "date": "2026-12-29",
+      "commit": "d261979",
+      "formFactor": "phone",
+      "summary": "Eliminated all remaining SDK Lickable AST errors (34 -> 0) and fixed 4 real Accessibility Extra-Extra-Large (AX XXL) layout defects caught live on Simulator: capped circular Liquid Glass chrome icons at .xxxLarge, scaled SuggestionChipsBar symbol badges with @ScaledMetric, prevented horizontal chip clipping, and balanced disclaimer height.",
+      "media": {
+        "before": "media/lk-06-ax-xxl-before.jpg",
+        "after": "media/lk-06-ax-xxl-after.jpg",
+        "beforeLabel": "Before (AX XXL icon overflow & chip clipping)",
+        "afterLabel": "After (AX XXL contained chrome & scaled badges)"
+      },
+      "notes": {
+        "before": "At AX XXL, the + attachment button, compact sparkles model selector, and ScrollToBottomButton icons overflowed their fixed circular frames, SuggestionChipsBar's 22pt icon circle didn't scale and clipped 'Liquid Glass Design', and the footer disclaimer wrapped to 3 giant lines.",
+        "after": "Fixed-circle Liquid Glass chrome icons scale cleanly up to .xxxLarge without overflowing, SuggestionChipsBar badges scale proportionally via @ScaledMetric with unclipped titles, and the disclaimer fits cleanly in 2 balanced lines.",
+        "why": "Follows Apple HIG Dynamic Type guidelines: body prose scales freely through AX5 while fixed-diameter chrome icons and horizontal pills cap scaling gracefully to avoid clipping."
+      },
+      "callouts": [
+        {
+          "x": 91,
+          "y": 86,
+          "pos": "tl",
+          "text": "Sparkles icon now centered cleanly inside 32pt circle",
+          "target": "after"
+        },
+        {
+          "x": 45,
+          "y": 74,
+          "pos": "top",
+          "text": "@ScaledMetric badge + unclipped suggestion title",
+          "target": "after"
+        }
+      ]
+    },
+    {
+      "id": "lk-07-duo-dark-mode",
+      "code": "LK-07",
+      "phase": "Phase 5",
+      "area": "iPhone Duo & Dark Mode",
+      "title": "Unfolded iPhone Duo 740pt Column (Light & Dark Mode)",
+      "date": "2026-12-29",
+      "commit": "d261979",
+      "formFactor": "duo",
+      "summary": "Live Simulator verification on unfolded iPhone Duo (951x669pt inner display) in both Light and Dark Mode confirming centered 740pt readable prose, aligned ScrollToBottomButton, semantic dark surfaces, floating Liquid Glass chrome, and clean transition when folded to the 466pt cover display.",
+      "media": {
+        "before": "media/lk-07-duo-unfolded-light.jpg",
+        "after": "media/lk-07-duo-unfolded-dark.jpg",
+        "beforeLabel": "Unfolded iPhone Duo (Light Mode)",
+        "afterLabel": "Unfolded iPhone Duo (Dark Mode)"
+      },
+      "notes": {
+        "before": "Light Mode on the unfolded iPhone Duo inner display aligns the user bubble, thinking trace, Markdown prose, blockquote, and floating Liquid Glass chrome to a 740pt readable column.",
+        "after": "Dark Mode preserves semantic contrast across user bubbles, thinking cards, secondary prose, and floating Liquid Glass chrome with zero custom glass-on-cell violations.",
+        "why": "Validates Continuity, Dark Mode contrast, and Liquid Glass layer separation natively on iPhone Duo hardware geometry."
+      },
+      "callouts": [
+        {
+          "x": 50,
+          "y": 38,
+          "pos": "top",
+          "text": "740pt readable prose & semantic dark surfaces",
+          "target": "after"
+        },
+        {
+          "x": 80,
+          "y": 71,
+          "pos": "tl",
+          "text": "44pt Scroll-to-Bottom pill aligned to column",
+          "target": "after"
+        }
+      ]
     }
   ]
 }
