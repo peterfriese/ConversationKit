@@ -214,6 +214,7 @@ public struct ComposerModelSelectorMenu: View {
 
   @Environment(\.isComposerMenuVisualOnly) private var isMenuVisualOnly
   @Environment(\.isComposerMenuHitTargetOverlay) private var isMenuHitTargetOverlay
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   /// Creates a `ComposerModelSelectorMenu`.
   public init(
@@ -446,7 +447,7 @@ public struct ComposerModelSelectorMenu: View {
               .foregroundStyle(Color.accentColor)
           }
         }
-        .animation(.snappy(duration: 0.2), value: activeCapabilitiesList)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: activeCapabilitiesList)
       }
 
       Image(systemName: "chevron.up.chevron.down")

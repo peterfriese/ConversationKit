@@ -642,6 +642,7 @@ private struct JSONBlockSectionView: View {
   var isError: Bool = false
 
   @State private var didCopy: Bool = false
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
@@ -655,10 +656,14 @@ private struct JSONBlockSectionView: View {
         Button {
           PlatformPasteboard.copyText(payload)
           PlatformHapticEvent.triggerHaptic(.copySuccess)
-          didCopy = true
+          withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+            didCopy = true
+          }
           Task { @MainActor in
             try? await Task.sleep(for: .seconds(1.5))
-            didCopy = false
+            withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+              didCopy = false
+            }
           }
         } label: {
           HStack(spacing: 3) {
@@ -669,7 +674,7 @@ private struct JSONBlockSectionView: View {
             Text(didCopy ? "Copied" : "Copy")
               .font(.caption.weight(.medium))
           }
-          .foregroundStyle(.secondary)
+          .foregroundStyle(didCopy ? Color.green : Color.secondary)
           .padding(.horizontal, 6)
           .padding(.vertical, 4)
           .contentShape(Rectangle())

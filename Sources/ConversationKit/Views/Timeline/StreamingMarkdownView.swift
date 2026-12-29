@@ -767,9 +767,13 @@ public struct StreamingMarkdownView: View {
       )
     }
 
-    tailRevealProgress = 0.25
-    withAnimation(.easeOut(duration: 0.14)) {
+    if reduceMotion {
       tailRevealProgress = 1.0
+    } else {
+      tailRevealProgress = 0.25
+      withAnimation(.easeOut(duration: 0.14)) {
+        tailRevealProgress = 1.0
+      }
     }
   }
 
@@ -1123,6 +1127,7 @@ private struct CodeBlockCardView: View {
   let code: String
 
   @State private var didCopy: Bool = false
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   private var displayLanguage: String {
     if let language, !language.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -1144,10 +1149,14 @@ private struct CodeBlockCardView: View {
         Button {
           PlatformPasteboard.copyText(code)
           PlatformHapticEvent.triggerHaptic(.copySuccess)
-          didCopy = true
+          withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+            didCopy = true
+          }
           Task { @MainActor in
             try? await Task.sleep(for: .seconds(1.5))
-            didCopy = false
+            withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+              didCopy = false
+            }
           }
         } label: {
           HStack(spacing: 4) {

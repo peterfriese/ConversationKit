@@ -352,13 +352,14 @@ private struct ClassicGlassComposerBody: View {
       button
         .frame(width: plusDiameter, height: plusDiameter)
         .background(Color.accentColor, in: Circle())
-        .transition(.scale(scale: 0.85).combined(with: .opacity))
+        .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
     } else {
       button
         .frame(width: plusDiameter, height: plusDiameter)
         .glassEffect(.regular.tint(.accentColor).interactive(), in: .circle)
-        .glassEffectTransition(.materialize)
-        .transition(.scale(scale: 0.85).combined(with: .opacity))
+        .glassEffectID("classic.submit", in: glassNamespace)
+        .glassEffectTransition(reduceMotion ? .identity : .materialize)
+        .transition(reduceMotion ? .opacity : .scale(scale: 0.85).combined(with: .opacity))
     }
   }
 
@@ -462,7 +463,7 @@ private struct ClassicGlassComposerBody: View {
       if configuration.isFocused, let dismissKeyboardButton = configuration.dismissKeyboardButton {
         dismissKeyboardButton
           .frame(width: buttonDiameter, height: buttonDiameter)
-          .transition(.scale(scale: 0.8).combined(with: .opacity))
+          .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
       }
     }
     .animation(reduceMotion ? nil : .snappy(duration: 0.22), value: configuration.isFocused)
@@ -591,14 +592,14 @@ private struct CardGlassComposerBody: View {
         if configuration.isFocused, let dismissKeyboardButton = configuration.dismissKeyboardButton {
           dismissKeyboardButton
             .frame(width: controlDiameter, height: controlDiameter)
-            .transition(.scale(scale: 0.8).combined(with: .opacity))
+            .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
         }
 
         if showsSubmitButton {
           configuration.submitButton
             .frame(width: controlDiameter, height: controlDiameter)
             .background(Color.accentColor, in: Circle())
-            .transition(.scale(scale: 0.8).combined(with: .opacity))
+            .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
         }
       }
       .animation(reduceMotion ? nil : .snappy(duration: 0.22), value: configuration.isFocused)
@@ -771,14 +772,14 @@ private struct CompactGlassComposerBody: View {
       if configuration.isFocused, let dismissKeyboardButton = configuration.dismissKeyboardButton {
         dismissKeyboardButton
           .frame(width: controlDiameter, height: controlDiameter)
-          .transition(.scale(scale: 0.8).combined(with: .opacity))
+          .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
       }
 
       if showsSubmitButton {
         configuration.submitButton
           .frame(width: controlDiameter, height: controlDiameter)
           .background(Color.accentColor, in: Circle())
-          .transition(.scale(scale: 0.8).combined(with: .opacity))
+          .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
       }
     }
     .animation(reduceMotion ? nil : .snappy(duration: 0.22), value: configuration.isFocused)

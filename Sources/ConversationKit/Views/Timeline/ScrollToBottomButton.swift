@@ -28,6 +28,7 @@ public struct ScrollToBottomButton: View {
   public let action: @MainActor () -> Void
 
   @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   /// Creates a `ScrollToBottomButton`.
   ///
@@ -78,6 +79,7 @@ public struct ScrollToBottomButton: View {
           Circle()
             .fill(Color.accentColor)
             .frame(width: 6, height: 6)
+            .transition(reduceMotion ? .opacity : .scale(scale: 0.5).combined(with: .opacity))
         }
 
         Image(systemName: "arrow.down")
@@ -88,42 +90,27 @@ public struct ScrollToBottomButton: View {
       .frame(width: hasUnreadBelowFold ? nil : 44, height: 44)
       .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
       .fixedSize(horizontal: true, vertical: false)
-      .contentShape(hasUnreadBelowFold ? AnyShape(Capsule()) : AnyShape(Circle()))
+      .contentShape(Capsule())
     }
     .buttonStyle(.plain)
     .fixedSize()
+    .animation(reduceMotion ? nil : .snappy(duration: 0.24), value: hasUnreadBelowFold)
     .accessibilityIdentifier(ConversationAccessibilityID.scrollToBottomButton)
     .accessibilityLabel(hasUnreadBelowFold ? "Scroll to latest message" : "Scroll to bottom")
     .accessibilityHint("Scrolls to the bottom of the conversation")
 
     if reduceTransparency {
-      if hasUnreadBelowFold {
-        baseButton
-          .background(Color.platformSecondaryBackground, in: Capsule())
-          .overlay {
-            Capsule()
-              .strokeBorder(Color.platformSeparator.opacity(0.45), lineWidth: 0.5)
-          }
-          .fixedSize()
-      } else {
-        baseButton
-          .background(Color.platformSecondaryBackground, in: Circle())
-          .overlay {
-            Circle()
-              .strokeBorder(Color.platformSeparator.opacity(0.45), lineWidth: 0.5)
-          }
-          .fixedSize()
-      }
+      baseButton
+        .background(Color.platformSecondaryBackground, in: Capsule())
+        .overlay {
+          Capsule()
+            .strokeBorder(Color.platformSeparator.opacity(0.45), lineWidth: 0.5)
+        }
+        .fixedSize()
     } else {
-      if hasUnreadBelowFold {
-        baseButton
-          .glassEffect(.regular.interactive(), in: .capsule)
-          .fixedSize()
-      } else {
-        baseButton
-          .glassEffect(.regular.interactive(), in: .circle)
-          .fixedSize()
-      }
+      baseButton
+        .glassEffect(.regular.interactive(), in: .capsule)
+        .fixedSize()
     }
   }
 }

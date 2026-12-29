@@ -224,10 +224,14 @@ public struct AgentApprovalView: View {
         Button {
           PlatformPasteboard.copyText(preview)
           PlatformHapticEvent.triggerHaptic(.copySuccess)
-          didCopyPreview = true
+          withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+            didCopyPreview = true
+          }
           Task { @MainActor in
             try? await Task.sleep(for: .seconds(1.5))
-            didCopyPreview = false
+            withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+              didCopyPreview = false
+            }
           }
         } label: {
           HStack(spacing: 3) {
@@ -238,7 +242,7 @@ public struct AgentApprovalView: View {
             Text(didCopyPreview ? "Copied" : "Copy")
               .font(.caption.weight(.medium))
           }
-          .foregroundStyle(.secondary)
+          .foregroundStyle(didCopyPreview ? Color.green : Color.secondary)
           .padding(.horizontal, 6)
           .padding(.vertical, 4)
           .contentShape(Rectangle())

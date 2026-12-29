@@ -434,6 +434,8 @@ public struct MessageComposerView: View {
         .foregroundStyle(Color.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .contentTransition(.symbolEffect(.replace))
+        .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: isGenerating)
         .contentShape(Circle())
     }
     .buttonStyle(.plain)

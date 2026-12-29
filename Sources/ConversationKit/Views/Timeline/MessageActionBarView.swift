@@ -64,6 +64,7 @@ public struct MessageActionBarView: View {
 
   @State private var didCopy: Bool = false
   @State private var localFeedback: MessageFeedback?
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   /// Creates a `MessageActionBarView`.
   ///
@@ -110,10 +111,14 @@ public struct MessageActionBarView: View {
     Button {
       PlatformPasteboard.copyText(content)
       PlatformHapticEvent.triggerHaptic(.copySuccess)
-      didCopy = true
+      withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+        didCopy = true
+      }
       Task { @MainActor in
         try? await Task.sleep(for: .seconds(1.5))
-        didCopy = false
+        withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+          didCopy = false
+        }
       }
     } label: {
       Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
@@ -203,7 +208,9 @@ public struct MessageActionBarView: View {
   private func toggleFeedback(_ target: MessageFeedback) {
     PlatformHapticEvent.triggerHaptic(.selection)
     let updated: MessageFeedback? = (effectiveFeedback == target) ? nil : target
-    localFeedback = updated
+    withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+      localFeedback = updated
+    }
     onMessageFeedback?(messageID, updated)
   }
 }
