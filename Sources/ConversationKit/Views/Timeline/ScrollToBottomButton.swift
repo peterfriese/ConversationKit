@@ -86,6 +86,7 @@ public struct ScrollToBottomButton: View {
       }
       .padding(.horizontal, hasUnreadBelowFold ? 14 : 0)
       .frame(width: hasUnreadBelowFold ? nil : 44, height: 44)
+      .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
       .fixedSize(horizontal: true, vertical: false)
       .contentShape(hasUnreadBelowFold ? AnyShape(Capsule()) : AnyShape(Circle()))
     }

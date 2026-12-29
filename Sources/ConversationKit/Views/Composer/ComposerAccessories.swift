@@ -330,6 +330,7 @@ public struct ComposerModelSelectorMenu: View {
             }
           }
           .opacity(isMenuHitTargetOverlay ? 0.0 : 1.0)
+          .contentShape(Capsule())
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
@@ -417,6 +418,7 @@ public struct ComposerModelSelectorMenu: View {
       }
     }
     .frame(width: 32, height: 32)
+    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     .contentShape(Circle())
     .fixedSize(horizontal: true, vertical: false)
     .layoutPriority(1)
@@ -453,7 +455,8 @@ public struct ComposerModelSelectorMenu: View {
         .foregroundStyle(.secondary)
     }
     .padding(.horizontal, 10)
-    .frame(height: 32)
+    .frame(minHeight: 32)
+    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     .background(Color.primary.opacity(0.07), in: Capsule())
     .contentShape(Capsule())
     .fixedSize(horizontal: true, vertical: false)

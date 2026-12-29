@@ -253,7 +253,7 @@ public struct ComposerPopupView: View {
 
         if let badge = item.trailingBadge, !badge.isEmpty {
           Text(badge)
-            .font(.caption2.weight(.medium))
+            .font(.caption.weight(.medium))
             .foregroundStyle(.secondary)
             .padding(.horizontal, 7)
             .padding(.vertical, 3)

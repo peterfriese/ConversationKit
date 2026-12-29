@@ -416,6 +416,7 @@ public struct MessageComposerView: View {
         .font(.subheadline.weight(.semibold))
         .foregroundStyle(.secondary)
         .frame(width: 32, height: 32)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .contentShape(Circle())
     }
     .buttonStyle(.plain)
@@ -432,6 +433,7 @@ public struct MessageComposerView: View {
         .font(isGenerating ? .caption.weight(.black) : .subheadline.weight(.semibold))
         .foregroundStyle(Color.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .contentShape(Circle())
     }
     .buttonStyle(.plain)
@@ -454,6 +456,7 @@ public struct MessageComposerView: View {
         .font(.subheadline.weight(.regular))
         .foregroundStyle(.secondary)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .contentShape(Circle())
     }
     .buttonStyle(.plain)
@@ -910,6 +913,7 @@ private struct ComposerAttachmentMenuView: View {
       .font(isBorderless ? .callout.weight(.medium) : (effectiveDiameter > 34 ? .title3.weight(.medium) : .subheadline.weight(.medium)))
       .foregroundStyle(.primary)
       .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
       .contentShape(Circle())
   }
 

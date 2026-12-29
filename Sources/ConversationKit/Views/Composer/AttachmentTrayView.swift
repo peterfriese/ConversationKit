@@ -193,6 +193,7 @@ public struct AttachmentPreviewCard: View {
         RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
           .strokeBorder(borderColor, lineWidth: isFailed ? 1.25 : 0.5)
       }
+      .contentShape(RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous))
     }
     .buttonStyle(.plain)
     .accessibilityLabel(cardAccessibilityLabel)
@@ -246,12 +247,12 @@ public struct AttachmentPreviewCard: View {
 
           if let formattedSize = attachment.formattedFileSize {
             Text(formattedSize)
-              .font(.caption2)
+              .font(.caption)
               .foregroundStyle(.secondary)
               .lineLimit(1)
           } else {
             Text(attachment.kind.rawValue.capitalized)
-              .font(.caption2)
+              .font(.caption)
               .foregroundStyle(.secondary)
               .lineLimit(1)
           }
@@ -259,7 +260,7 @@ public struct AttachmentPreviewCard: View {
 
         if case .failed(let errorMessage) = attachment.uploadState {
           Text(errorMessage)
-            .font(.caption2)
+            .font(.caption)
             .foregroundStyle(.red)
             .lineLimit(1)
         }

@@ -455,8 +455,9 @@ public struct ConversationView<MessageType: Message, Content: View>: View {
       VStack(spacing: 0) {
         emptyConversationView()
       }
-      .frame(maxWidth: .infinity, minHeight: 300, alignment: .center)
+      .frame(maxWidth: .infinity, minHeight: 240, alignment: .center)
       .padding(.horizontal, 24)
+      .padding(.vertical, 24)
       .opacity(shouldShowEmptyState ? 1 : 0)
       .allowsHitTesting(shouldShowEmptyState)
       .accessibilityHidden(!shouldShowEmptyState)

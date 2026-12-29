@@ -29,6 +29,7 @@ public struct SuggestionChipsBar: View {
   public let onSelect: @MainActor (PromptSuggestion) -> Void
 
   @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+  @ScaledMetric(relativeTo: .caption) private var symbolBadgeSize: CGFloat = 22
 
   /// Creates a `SuggestionChipsBar` from an array of `PromptSuggestion` items.
   ///
@@ -70,6 +71,7 @@ public struct SuggestionChipsBar: View {
       onSelect(suggestion)
     } label: {
       chipLabel(for: suggestion)
+        .contentShape(Capsule())
     }
     .buttonStyle(.plain)
     .accessibilityIdentifier(ConversationAccessibilityID.suggestionChip(suggestion.id))
@@ -88,7 +90,7 @@ public struct SuggestionChipsBar: View {
         Image(systemName: symbolName)
           .font(.caption.weight(.semibold))
           .foregroundStyle(Color.accentColor)
-          .frame(width: 22, height: 22)
+          .frame(width: symbolBadgeSize, height: symbolBadgeSize)
           .background(Color.accentColor.opacity(0.15), in: Circle())
       }
 
@@ -100,6 +102,7 @@ public struct SuggestionChipsBar: View {
     .padding(.leading, 8)
     .padding(.trailing, 14)
     .padding(.vertical, 8)
+    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     .contentShape(Capsule())
 
     if reduceTransparency {

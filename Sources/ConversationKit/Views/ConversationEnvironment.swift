@@ -359,9 +359,10 @@ public struct ConversationDisclaimerBuilder: Sendable {
     self.builder = { @MainActor in
       AnyView(
         Text(resource)
-          .font(.caption2)
+          .font(.caption)
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
+          .dynamicTypeSize(...DynamicTypeSize.accessibility1)
       )
     }
   }
@@ -371,9 +372,10 @@ public struct ConversationDisclaimerBuilder: Sendable {
     self.builder = { @MainActor in
       AnyView(
         Text(text)
-          .font(.caption2)
+          .font(.caption)
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
+          .dynamicTypeSize(...DynamicTypeSize.accessibility1)
       )
     }
   }

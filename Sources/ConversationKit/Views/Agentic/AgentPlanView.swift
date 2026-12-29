@@ -41,11 +41,14 @@ public struct AgentPlanView: View {
         Divider()
           .overlay(Color.platformSeparator.opacity(0.45))
 
+        let indexedSteps = plan.steps.indices.map { index in
+          IndexedPlanStep(stepNumber: index + 1, step: plan.steps[index])
+        }
         VStack(alignment: .leading, spacing: 8) {
-          ForEach(plan.steps.enumerated(), id: \.element.id) { index, step in
+          ForEach(indexedSteps) { item in
             AgentPlanStepRowView(
-              stepNumber: index + 1,
-              step: step
+              stepNumber: item.stepNumber,
+              step: item.step
             )
           }
         }
@@ -70,6 +73,12 @@ public struct AgentPlanView: View {
   }
 
   // MARK: Subviews
+
+  private struct IndexedPlanStep: Identifiable {
+    let stepNumber: Int
+    let step: AgentPlan.Step
+    var id: String { step.id }
+  }
 
   private var headerRow: some View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {

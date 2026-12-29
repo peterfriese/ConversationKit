@@ -73,11 +73,14 @@ public struct SourceStackView: View {
         pillHeaderButton
 
         if isExpanded {
+          let indexedCitations = citations.indices.map { offset in
+            IndexedCitation(offset: offset, citation: citations[offset])
+          }
           VStack(alignment: .leading, spacing: 6) {
-            ForEach(citations.enumerated(), id: \.element.id) { offset, citation in
-              let displayIndex = citation.index ?? (offset + 1)
+            ForEach(indexedCitations) { item in
+              let displayIndex = item.citation.index ?? (item.offset + 1)
               CitationCardView(
-                citation: citation,
+                citation: item.citation,
                 displayIndex: displayIndex,
                 onOpenSafeURL: { safeURL in
                   guard safeURL.isAllowedConversationURL else { return }
@@ -85,7 +88,7 @@ public struct SourceStackView: View {
                   openURL(safeURL)
                 }
               )
-              .accessibilityIdentifier(ConversationAccessibilityID.citationRow(citation.id))
+              .accessibilityIdentifier(ConversationAccessibilityID.citationRow(item.citation.id))
             }
           }
           .transition(
@@ -119,8 +122,10 @@ public struct SourceStackView: View {
           .monospacedDigit()
 
         Image(systemName: "chevron.right")
-          .font(.caption2.weight(.semibold))
+          .font(.caption.weight(.semibold))
+          .imageScale(.small)
           .foregroundStyle(.secondary)
+          .accessibilityHidden(true)
           .rotationEffect(.degrees(isExpanded ? 90 : 0))
           .animation(
             reduceMotion ? nil : .snappy(duration: 0.22),
@@ -149,17 +154,26 @@ public struct SourceStackView: View {
   // MARK: Overlapping Domain Initial Badges (Up to 3)
 
   private var overlappingDomainBadges: some View {
-    let previewCitations = citations.prefix(3)
+    let previewCitations = Array(citations.prefix(3))
+    let indexedPreview = previewCitations.indices.map { index in
+      IndexedCitation(offset: index, citation: previewCitations[index])
+    }
     return HStack(spacing: -6) {
-      ForEach(previewCitations.enumerated(), id: \.element.id) { index, citation in
+      ForEach(indexedPreview) { item in
         DomainInitialBadge(
-          domain: citation.domain,
-          colorIndex: index
+          domain: item.citation.domain,
+          colorIndex: item.offset
         )
-        .zIndex(Double(previewCitations.count - index))
+        .zIndex(Double(previewCitations.count - item.offset))
       }
     }
     .accessibilityHidden(true)
+  }
+
+  private struct IndexedCitation: Identifiable {
+    let offset: Int
+    let citation: Citation
+    var id: String { citation.id }
   }
 
   // MARK: Actions & Helpers

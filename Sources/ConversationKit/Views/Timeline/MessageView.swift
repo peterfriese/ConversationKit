@@ -641,7 +641,7 @@ private struct SentDocumentAttachmentCard: View {
             .truncationMode(.middle)
 
           Text(attachment.formattedSubtitle)
-            .font(.caption2)
+            .font(.caption)
             .foregroundStyle(.secondary)
             .lineLimit(1)
         }

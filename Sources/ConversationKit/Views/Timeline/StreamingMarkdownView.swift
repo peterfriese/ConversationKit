@@ -992,10 +992,21 @@ private struct MarkdownBlockContentView: View {
     .padding(.leading, 2)
   }
 
+  private struct IndexedListItem: Identifiable {
+    let index: Int
+    let item: MarkdownBlock.ListItem
+    var id: String { item.id }
+  }
+
   @ViewBuilder
   private func listView(items: [MarkdownBlock.ListItem], isOrdered: Bool) -> some View {
+    let indexedItems = items.indices.map { idx in
+      IndexedListItem(index: idx, item: items[idx])
+    }
     VStack(alignment: .leading, spacing: 6) {
-      ForEach(items.enumerated(), id: \.element.id) { idx, item in
+      ForEach(indexedItems) { entry in
+        let idx = entry.index
+        let item = entry.item
         HStack(alignment: .firstTextBaseline, spacing: 8) {
           if let isChecked = item.isChecked {
             Image(systemName: isChecked ? "checkmark.square.fill" : "square")
